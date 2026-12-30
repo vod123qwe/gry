@@ -1,0 +1,14 @@
+{
+  "name": "Gry",
+  "tagline": "Półka z większymi grami w przeglądarce, za hasłem",
+  "description": "Jedna strona na telefon i komputer: wpisujesz hasło i wybierasz grę. Pliki gier leżą na GitHubie zaszyfrowane.",
+  "category": "tool",
+  "status": "active",
+  "type": "web-static",
+  "tags": ["gry", "github-pages"],
+  "tech": ["html", "js", "service worker"],
+  "launch": { "url": "https://vod123qwe.github.io/gry/" },
+  "links": { "repo": "https://github.com/vod123qwe/gry", "live": "https://vod123qwe.github.io/gry/" },
+  "icon": "gamepad",
+  "accent": "#E3B75C"
+}
