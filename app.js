@@ -20,10 +20,10 @@ async function derive(pass) {
 async function list() { const r = await fetch('g/_lista'); if (r.status === 403) return null; if (!r.ok) throw new Error('net'); return r.json(); }
 
 function draw(games) {
-  document.body.classList.remove('locked'); gate.hidden = true; lock.hidden = false; shelf.innerHTML = '';
+  document.body.classList.remove('locked'); gate.hidden = true; lock.hidden = false; shelf.innerHTML = ''; shelf.style.setProperty('--n', games.length);
   games.forEach((g, i) => {
     const a = document.createElement('a'), im = new Image(), t = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('span');
-    a.className = 'game'; a.href = g.url || `g/${g.slug}/`; for (const [k, v] of Object.entries({ i, accent: g.accent, face: `"${g.face}"`, size: g.size, w: g.weight, pos: g.pos })) if (v !== undefined) a.style.setProperty('--' + k, v);
+    a.className = 'game'; a.href = g.url || `g/${g.slug}/`; for (const [k, v] of Object.entries({ i, accent: g.accent, face: `"${g.face}"`, size: g.size, wt: g.weight, pos: g.pos })) if (v !== undefined) a.style.setProperty('--' + k, v);
     im.src = `g/_okladki/${g.cover}`; im.alt = ''; t.className = 'txt'; h.textContent = g.name; p.textContent = g.line.replace(/(^|\s)([aiouwz]) /gi, '$1$2\u00a0'); b.className = 'play'; b.textContent = g.verb || 'Graj'; t.append(h, p, b); a.append(im, t); shelf.append(a);
     a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); a.classList.add('go'); setTimeout(() => { location.href = a.href; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 420); };
   });
